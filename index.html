@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ja"><head><script data-bard-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjBmNDhjMDQxMTUxMmM3NTM4NjJkMmFkZWVmYjg0NTczZTAyZmFlMjMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNDk3NzM0MTgzMDY4NjU1NjgyNCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2I4OGYyZWI4Y2JlYzIyMTlfZW5nbGlzaF9zY2hlZHVsZXIuaHRtbC02MjkifSwiZXhwIjoxNzgzMTc2OTE5LCJpYXQiOjE3ODMxNzMzMTksImFsZyI6IlJTMjU2In0.QKbiksIIbyyx5UpJ7ZwNOxA5gTVfud1OUIf5a9HOw2ifNK8wM8rWoVDcsER7CZhFwa8eYDYnFIiuWX3kg8cUwhG3W0iht5RPUGlEDAs9Wopfnpxo99FFIK3cMvrwwHkf34nRqofXdSfE_3LC6pauDHKVKhkRXnBo4d9M_x7JA7JozHzVM5lfm4mST-VCeOYf3-cdJeJPLVzTq9dIDUEA02Dy7ouBirwxdRzV3Upf7mjAcnDI9EUCsRV9-X-RpJQFiPVMYrr13AI9O9nxku8JYDKlQ7F_MEkxjd6nyiw03LlIOMh8O2_8K632N_O1kAeLl45gAWVMpwmcdD4oWI8IRQ","c_b88f2eb8cbec2219_english_scheduler.html-629")</script><script data-bard-injected="true">(function() {
+  document.addEventListener('mouseup', function(e) {
+    const selection = window.getSelection();
+    const selectedText = selection ? selection.toString().trim() : '';
+    if (selectedText.length > 0) {
+      const range = selection.getRangeAt(0);
+      // Clone the original user selection range before DOM manipulation. In browser DOM mechanics,
+      // removing temporary nodes from within an active selection invalidates and collapses the selection pointers.
+      const originalRange = range.cloneRange();
+      const rect = range.getBoundingClientRect();
+
+      const startTag = document.createTextNode('<selection-tag>');
+      const endTag = document.createTextNode('</selection-tag>');
+
+      const rangeStart = range.cloneRange();
+      rangeStart.collapse(true);
+
+      const rangeEnd = range.cloneRange();
+      rangeEnd.collapse(false);
+
+      // Insert end tag first to avoid shifting start boundary if they are in the same node.
+      rangeEnd.insertNode(endTag);
+      rangeStart.insertNode(startTag);
+
+      const fullTextWithTags = document.body.innerText;
+
+      if (startTag.parentNode) {
+        startTag.parentNode.removeChild(startTag);
+      }
+      if (endTag.parentNode) {
+        endTag.parentNode.removeChild(endTag);
+      }
+
+      // Explicitly restore the user's original selection range. Without this restoration, the selection collapses
+      // instantly, causing subsequent mouse movements or clicks to evaluate window.getSelection() as empty,
+      // which triggers a premature textSelectionCleared post-message that wipes out artifactTextWithTags in the store.
+      selection.removeAllRanges();
+      selection.addRange(originalRange);
+
+      window.parent.postMessage({
+        type: 'textSelection',
+        text: selectedText,
+        fullTextWithTags: fullTextWithTags,
+        rect: {
+          top: rect.top,
+          left: rect.left,
+          bottom: rect.bottom,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+      }, '*');
+    } else {
+      window.parent.postMessage({
+        type: 'textSelectionCleared',
+      }, '*');
+    }
+  }, true);
+})();</script><script data-bard-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-injected="true">(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){var c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){var b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){let [c,,e]=ia.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;var c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){var d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){var d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function ua(a,b){return t(function*(){var d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){var d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield wa(a,b);e=yield B(e);var f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;let c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){var b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script data-bard-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.g=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.h="";var l=0,t=null,r=null,q=[],F=new TextEncoder,G=new TextDecoder;
+c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*16|0;return(f===
+"x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;(g=t)==null||g.postMessage(a)}};
+Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <!-- モバイル端末・iPod・iPhone最適化設定 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    
+    <!-- iOS ホーム画面追加用の設定 (PWA対応) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="英語進捗68">
+    
+    <!-- ホーム画面用アプリアイコン -->
+    <link rel="apple-touch-icon" href="https://img.icons8.com/fluent/180/000000/education.png">
+    
+    <title>英語学習進捗可視化ツール | English Learning Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0066cc',
+                            600: '#0052a3',
+                            800: '#003d7a',
+                            900: '#0b2545',
+                        },
+                        accent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Firebase SDKの読み込み (互換モード) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // ==========================================
+        // 【重要】FirebaseのConfig設定（設定完了！）
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyASU1OMPnltbkU64jxoayPJszf2HLeP5Gk",
+            authDomain: "english-68.firebaseapp.com",
+            projectId: "english-68",
+            storageBucket: "english-68.firebasestorage.app",
+            messagingSenderId: "387825298923",
+            appId: "1:387825298923:web:30360850dab6a794e73dae"
+        };
+
+        // りょうこ先生の公式LINE（受講生専用）への直通リンク
+        const teacherLineUrl = "https://lin.ee/IK3mm7Q";
+
+        // クラウドデータベース用の接続変数
+        let cloudDb = null;
+        let isCloudEnabled = false;
+
+        if (firebaseConfig.apiKey) {
+            try {
+                firebase.initializeApp(firebaseConfig);
+                cloudDb = firebase.firestore();
+                isCloudEnabled = true;
+            } catch (e) {
+                console.error("Firebase初期化エラー:", e);
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* iOS PWAモード時のステータスバー余白自動調整 */
+        @supports (padding-top: env(safe-area-inset-top)) {
+            header {
+                padding-top: calc(env(safe-area-inset-top) + 1rem) !important;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-bottom-6{bottom:-1.5rem}.-right-6{right:-1.5rem}.top-0{top:0px}.bottom-1{bottom:0.25rem}.right-1{right:0.25rem}.z-50{z-index:50}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-3{margin-left:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-20{margin-top:5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-full{height:100%}.h-14{height:3.5rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-24{width:6rem}.w-3\.5{width:0.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.w-2\.5{width:0.625rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.shrink-0{flex-shrink:0}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-2\.5{gap:0.625rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-brand-600{--tw-border-opacity:1;border-color:rgb(0 82 163 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.border-green-300{--tw-border-opacity:1;border-color:rgb(134 239 172 / var(--tw-border-opacity, 1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-brand-100{--tw-bg-opacity:1;background-color:rgb(224 239 254 / var(--tw-bg-opacity, 1))}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(240 247 255 / var(--tw-bg-opacity, 1))}.bg-brand-50\/50{background-color:rgb(240 247 255 / 0.5)}.bg-brand-500{--tw-bg-opacity:1;background-color:rgb(0 102 204 / var(--tw-bg-opacity, 1))}.bg-brand-800{--tw-bg-opacity:1;background-color:rgb(0 61 122 / var(--tw-bg-opacity, 1))}.bg-brand-900{--tw-bg-opacity:1;background-color:rgb(11 37 69 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-50\/50{background-color:rgb(254 242 242 / 0.5)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-gray-50\/50{background-color:rgb(249 250 251 / 0.5)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-brand-900{--tw-gradient-from:#0b2545 var(--tw-gradient-from-position);--tw-gradient-to:rgb(11 37 69 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-brand-800{--tw-gradient-to:#003d7a var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-12{padding-bottom:3rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-6{line-height:1.5rem}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-brand-500{--tw-text-opacity:1;color:rgb(0 102 204 / var(--tw-text-opacity, 1))}.text-brand-600{--tw-text-opacity:1;color:rgb(0 82 163 / var(--tw-text-opacity, 1))}.text-brand-800{--tw-text-opacity:1;color:rgb(0 61 122 / var(--tw-text-opacity, 1))}.text-brand-900{--tw-text-opacity:1;color:rgb(11 37 69 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-green-100{--tw-text-opacity:1;color:rgb(220 252 231 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36 / var(--tw-ring-opacity, 1))}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-brand-600:hover{--tw-bg-opacity:1;background-color:rgb(0 82 163 / var(--tw-bg-opacity, 1))}.hover\:bg-brand-800:hover{--tw-bg-opacity:1;background-color:rgb(0 61 122 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-200:hover{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-green-700:hover{--tw-bg-opacity:1;background-color:rgb(21 128 61 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.hover\:text-red-500:hover{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-sm:hover{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.focus\:border-brand-500:focus{--tw-border-opacity:1;border-color:rgb(0 102 204 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-brand-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 102 204 / var(--tw-ring-opacity, 1))}.focus\:ring-red-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(248 113 113 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:flex-row{flex-direction:row}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:gap-2{gap:0.5rem}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="bg-gray-50 text-gray-900 min-h-screen pb-12">
+
+    <!-- ヘッダー -->
+    <header class="bg-brand-900 text-white shadow-md sticky top-0 z-50 px-4 pb-4 pt-4 transition-all">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-brand-900 p-2 rounded-lg font-bold text-xl tracking-wider shadow">
+                    ENG68
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold flex items-center gap-2">
+                        英語学習進捗可視化ツール
+                        <span id="cloud-badge" class="text-[10px] px-2 py-0.5 rounded font-bold bg-green-500 text-white">同期中 (Firestore)</span>
+                    </h1>
+                    <p class="text-xs text-blue-200">半年間の本気コミット・バリュー最大化システム</p>
+                </div>
+            </div>
+            <!-- 同期設定 & ユーザー情報 -->
+            <div class="text-right text-xs">
+                <div class="flex items-center gap-2 justify-end">
+                    <span class="text-gray-300">同期用ID:</span>
+                    <input type="text" id="sync-user-id" onchange="changeSyncUser()" class="bg-brand-800 text-white border border-brand-600 rounded px-2 py-0.5 w-32 text-center font-mono focus:outline-none focus:border-amber-400" placeholder="IDを入力">
+                </div>
+                <div class="text-[10px] text-gray-400 mt-1">※iPodとMacで同じIDを入力してください</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- プラットフォーム連携ランチャー（3大ツールのショートカット） -->
+    <section class="bg-brand-800 text-white border-t border-brand-600 shadow-sm py-3 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-[10px] text-blue-200 uppercase tracking-widest font-bold mb-2">りょうこ式・3大学習インフラ</div>
+            <div class="grid grid-cols-3 gap-2">
+                <!-- ① 受講生専用ポータルサイト (Prime Learners) -->
+                <a href="https://st.prime-learners.com/l/v2St0ovRm7EQ" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg p-2 flex flex-col items-center justify-center text-center shadow transition-all">
+                    <span class="text-xs font-bold block">① 会員ポータル</span>
+                    <span class="text-[9px] text-blue-100 mt-0.5">講義室・教材ダウンロード</span>
+                </a>
+                <!-- ② LINE（りょうこ先生の公式アカウントへ直行） -->
+                <a href="#" onclick="openLineDirectly()" class="bg-green-600 hover:bg-green-700 text-white rounded-lg p-2 flex flex-col items-center justify-center text-center shadow transition-all">
+                    <span class="text-xs font-bold block">② LINE ↗</span>
+                    <span class="text-[9px] text-green-100 mt-0.5">発音添削 ＆ 質問相談</span>
+                </a>
+                <!-- ③ スプレッドシート -->
+                <a href="https://docs.google.com/spreadsheets/d/1IGQrzxcInLX597nUbIlAxSkkerfAiaYul7B67tV0ABQ/edit?gid=151659251#gid=151659251" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-brand-900 rounded-lg p-2 flex flex-col items-center justify-center text-center shadow transition-all">
+                    <span class="text-xs font-bold block">③ シート記入</span>
+                    <span class="text-[9px] text-amber-900 font-medium mt-0.5">進捗管理 ＆ 作文提出</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="max-w-6xl mx-auto px-4 mt-6">
+
+        <!-- クラウド未設定時の警告アラート（日本語） -->
+        <div id="setup-alert" class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-xl mb-6 shadow-sm hidden">
+            <div class="flex items-start">
+                <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-xs font-bold text-amber-800">iPodとMacBookを同期させるには設定が必要です</h3>
+                    <p class="text-[11px] text-amber-700 mt-1">
+                        現在は「ローカル保存（この端末のみ）」で動作しています。同期するには、HTMLファイルの50行目付近にご自身のFirebase設定（Config）を入力し、同じ同期IDを設定してください。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 投資回収（ROI）＆ 全体進捗セクション -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- ROIトラッカー -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">投資対効果 (ROI) 分析</span>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-semibold">総投資額 ¥680,000</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 my-2">
+                        <div class="bg-gray-50 p-3 rounded-xl">
+                            <span class="text-[10px] text-gray-400 block">1日あたり価値</span>
+                            <span class="text-lg font-bold text-brand-900">¥3,178</span>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-xl">
+                            <span class="text-[10px] text-gray-400 block">1時間あたり価値</span>
+                            <span class="text-lg font-bold text-brand-900">¥1,589</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-gray-500">本日分の回収ステータス</span>
+                        <span id="roi-status" class="font-bold text-red-500">未回収 (¥3,178分)</span>
+                    </div>
+                    <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="roi-bar" class="bg-red-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 全体進捗メーター -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">ロードマップ全体進捗</span>
+                        <span id="days-remaining" class="text-xs font-bold text-brand-500">残り 180日</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 my-2">
+                        <span id="overall-progress-text" class="text-4xl font-extrabold text-brand-900 tracking-tight">0.0%</span>
+                        <span class="text-gray-400 text-sm">完了</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">
+                        6月1日の開始から12月31日の終了に向け、日々のコミットを蓄積します。
+                    </p>
+                </div>
+                <div class="mt-4">
+                    <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="overall-progress-bar" class="bg-brand-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-gray-400 mt-1">
+                        <span>6/1 開始</span>
+                        <span>12/31 終了</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 次回ライブレッスン -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">毎週日曜日 ライブレッスン</span>
+                        <span class="bg-brand-100 text-brand-800 text-[10px] px-2 py-0.5 rounded font-semibold">20:00 - 22:00</span>
+                    </div>
+                    <div class="flex items-center gap-3 my-2">
+                        <div class="bg-brand-50 text-brand-600 p-2.5 rounded-xl">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-800">りょうこ先生の直接講義</div>
+                            <div class="text-xs text-gray-500">日曜夜2時間・12月まで継続</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-100">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-gray-500">7/19(日) から本格スタート！</span>
+                        <span class="text-[11px] font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded">全24回</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- メイングリッド -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- 左・中央カラム: 今日の学習 & スケジュール -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- タブメニュー -->
+                <div class="bg-white rounded-xl p-1.5 shadow-sm border border-gray-100 flex gap-2">
+                    <button onclick="switchTab('daily')" id="tab-daily" class="flex-1 py-2.5 text-sm font-bold rounded-lg transition-all text-white bg-brand-500">
+                        今日の学習タスク
+                    </button>
+                    <button onclick="switchTab('calendar')" id="tab-calendar" class="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all text-gray-500 hover:bg-gray-50">
+                        進捗カレンダー
+                    </button>
+                    <button onclick="switchTab('feedback')" id="tab-feedback" class="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all text-gray-500 hover:bg-gray-50">
+                        フィードバックログ
+                    </button>
+                </div>
+
+                <!-- コンテンツ: 今日の学習 -->
+                <div id="content-daily" class="space-y-6">
+                    
+                    <!-- フェーズ手動切り替え・インジケーター -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-blue-600 block">現在のロードマップ・フェーズ</span>
+                            <h3 id="current-phase-title" class="font-bold text-sm text-brand-900">フェーズ1: 導入期・ベース構築 (6月〜7月18日)</h3>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="setPhase(1)" id="btn-phase-1" class="text-[11px] font-bold px-3 py-1.5 rounded-lg border bg-brand-500 text-white border-brand-600 shadow">
+                                導入期 (〜7/18)
+                            </button>
+                            <button onclick="setPhase(2)" id="btn-phase-2" class="text-[11px] font-semibold px-3 py-1.5 rounded-lg border bg-white text-gray-600 border-gray-200 hover:bg-gray-50">
+                                実践期 (7/19〜)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- デイリープラン本体 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h2 class="text-lg font-bold text-gray-900">本日のやることリスト</h2>
+                                <p class="text-xs text-gray-500">※ 状況に合わせてタスクにチェックを入れてください</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-gray-400 block">本日の達成率</span>
+                                <span id="daily-progress-pct" class="text-2xl font-black text-brand-500">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- 動的に書き換わるタスクセグメント -->
+                        <div id="task-list-container" class="space-y-6"><label class="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition-all ">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-brand-500 focus:ring-brand-500" data-weight="35" data-name="① 大人の英文法（あたまから視聴＆例文声出し！）" data-id="p1_0" onchange="updateDailyProgress()">
+                        <div>
+                            <span class="font-bold text-sm text-gray-800">① 大人の英文法（あたまから視聴＆例文声出し！）</span>
+                            <span class="text-xs text-gray-400 block mt-0.5">黙って勉強しない！例文を声に出して徹底インプット。</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-1 rounded shrink-0">30分</span>
+                </label><label class="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition-all ">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-brand-500 focus:ring-brand-500" data-weight="20" data-name="Mr.Evinの文法ドリル（見た動画の該当箇所を解く）" data-id="p1_1" onchange="updateDailyProgress()">
+                        <div>
+                            <span class="font-bold text-sm text-gray-800">Mr.Evinの文法ドリル（見た動画の該当箇所を解く）</span>
+                            <span class="text-xs text-gray-400 block mt-0.5">動画学習した箇所の理解度を確認＆定着ドリル。</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-1 rounded shrink-0">30分</span>
+                </label><label class="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition-all ">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-brand-500 focus:ring-brand-500" data-weight="30" data-name="② ペラペラ君（毎日1時間リスニング）" data-id="p1_2" onchange="updateDailyProgress()">
+                        <div>
+                            <span class="font-bold text-sm text-gray-800">② ペラペラ君（毎日1時間リスニング）</span>
+                            <span class="text-xs text-gray-400 block mt-0.5">毎日欠かさず1時間。速度が遅く感じたら1.25倍速で！</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-1 rounded shrink-0">60分</span>
+                </label><label class="flex items-center justify-between p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition-all ">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-brand-500 focus:ring-brand-500" data-weight="15" data-name="提出課題：スプレッドシート作文＆進捗報告" data-id="p1_3" onchange="updateDailyProgress()">
+                        <div>
+                            <span class="font-bold text-sm text-gray-800">提出課題：スプレッドシート作文＆進捗報告</span>
+                            <span class="text-xs text-gray-400 block mt-0.5">今日の進捗状況と作成した文法作文を添削シートへ。</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-1 rounded shrink-0">10分</span>
+                </label></div>
+
+                        <!-- スプレッドシート転記用クイックコピーエリア -->
+                        <div class="mt-6 p-4 bg-green-50 rounded-xl border border-green-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <h3 class="text-xs font-bold text-green-800 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                                    </svg>
+                                    スプレッドシート転記用データ (1行自動生成)
+                                </h3>
+                                <button onclick="copyTransferText()" class="bg-green-600 hover:bg-green-700 text-white font-bold text-[10px] px-2.5 py-1 rounded transition-all shadow">
+                                    コピーする
+                                </button>
+                            </div>
+                            <input type="text" id="transfer-text-display" readonly="" class="w-full text-xs font-mono p-2 bg-white border border-green-300 rounded-lg text-gray-700" value="データ未作成（タスクをチェックしてください）">
+                            <span class="text-[9px] text-green-700 mt-1 block leading-relaxed">
+                                ※コピーした行を、Googleスプレッドシートの該当日付の行に「ペースト」するだけで進捗入力が完了します。
+                            </span>
+                        </div>
+
+                        <!-- 完了ボタン -->
+                        <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <button onclick="resetDailyTasks()" class="text-xs text-gray-400 hover:text-red-500 transition-colors">
+                                本日の進捗をリセット
+                            </button>
+                            <button onclick="commitDailyProgress()" class="bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-md">
+                                本日の学習を完了として保存
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 優先文法攻略ロードマップ (赤い箇所) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+                    <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+                        <div>
+                            <h2 class="text-md font-bold text-red-600 flex items-center gap-1.5">
+                                <span class="bg-red-100 text-red-600 text-xs px-2 py-0.5 rounded font-bold">最優先</span>
+                                文法攻略ロードマップ (赤い箇所)
+                            </h2>
+                            <p class="text-[11px] text-gray-500">①大人の英文法で最優先で進める文法セグメントです</p>
+                        </div>
+                        <span id="grammar-roadmap-pct" class="text-sm font-bold text-brand-600">0% 攻略</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2" id="grammar-checklist"><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g1" onchange="updateGrammarProgress(this)">
+                    <span>全体像 (5文型含む)</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g2" onchange="updateGrammarProgress(this)">
+                    <span>動詞</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g3" onchange="updateGrammarProgress(this)">
+                    <span>接続詞</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g4" onchange="updateGrammarProgress(this)">
+                    <span>品詞 (名詞・形容詞・副詞)</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g5" onchange="updateGrammarProgress(this)">
+                    <span>助動詞</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g6" onchange="updateGrammarProgress(this)">
+                    <span>時制</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g7" onchange="updateGrammarProgress(this)">
+                    <span>that節</span>
+                </label><label class="flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all bg-white border-gray-150">
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300" data-id="g8" onchange="updateGrammarProgress(this)">
+                    <span>疑問文</span>
+                </label></div>
+                    <div class="p-3 bg-red-50/50 text-red-900 rounded-xl text-[11px] border border-red-100 leading-relaxed">
+                        <strong>★ 鉄則:</strong> 「黙って英語を勉強しないこと！！」 英文法を動画で視聴したり学習する際、例文類は必ず声に出して再現してください。
+                    </div>
+                </div>
+
+                <!-- コンテンツ: カレンダー -->
+                <div id="content-calendar" class="hidden space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-gray-900">ロードマップ進捗カレンダー</h2>
+                                <p class="text-xs text-gray-500">毎日の達成度合いを視覚化します</p>
+                            </div>
+                            <div class="flex flex-wrap gap-1" id="month-selectors">
+                                <button onclick="renderCalendar(6)" class="month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">6月</button>
+                                <button onclick="renderCalendar(7)" class="month-btn px-3 py-1 text-xs font-bold rounded-lg bg-brand-500 text-white shadow">7月</button>
+                                <button onclick="renderCalendar(8)" class="month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">8月</button>
+                                <button onclick="renderCalendar(9)" class="month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">9月</button>
+                                <button onclick="renderCalendar(10)" class="month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">10月</button>
+                                <button onclick="renderCalendar(11)" class="month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">11月</button>
+                                <button onclick="renderCalendar(12)" class="month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">12月</button>
+                            </div>
+                        </div>
+
+                        <!-- 曜日ヘッダー -->
+                        <div class="grid grid-cols-7 text-center text-xs font-bold text-gray-400 mb-2">
+                            <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+                        </div>
+
+                        <!-- カレンダーグリッド -->
+                        <div id="calendar-grid" class="grid grid-cols-7 gap-1 md:gap-2"><div class="h-14 bg-gray-50/50 border border-gray-100 rounded-lg"></div><div class="h-14 bg-gray-50/50 border border-gray-100 rounded-lg"></div><div class="h-14 bg-gray-50/50 border border-gray-100 rounded-lg"></div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">1</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">2</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">3</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">4</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">5</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">6</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">7</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">8</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">9</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">10</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">11</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">12</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">13</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">14</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">15</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">16</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">17</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">18</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">19</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">20</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">21</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">22</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">23</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">24</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">25</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ring-2 ring-amber-400">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">26</span>
+                        
+                    </div>
+                    <span class="absolute right-1 bottom-1 w-2.5 h-2.5 bg-brand-900 border border-white rounded-full"></span>
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">27</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">28</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">29</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">30</span>
+                        
+                    </div>
+                    
+                </div><div class="h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer bg-white border-gray-200 text-gray-800 ">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">31</span>
+                        
+                    </div>
+                    
+                </div></div>
+
+                        <!-- 凡例 -->
+                        <div class="flex flex-wrap items-center gap-4 mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500 justify-center">
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-3.5 h-3.5 bg-gray-100 border border-gray-200 rounded"></div>
+                                <span>未実施 / 開始前</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-3.5 h-3.5 bg-amber-200 rounded"></div>
+                                <span>一部達成 (1-99%)</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-3.5 h-3.5 bg-brand-500 rounded"></div>
+                                <span>完全達成 (100%)</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="w-3.5 h-3.5 bg-brand-800 ring-2 ring-amber-400 rounded"></div>
+                                <span>日曜ライブ講義</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- コンテンツ: フィードバックログ -->
+                <div id="content-feedback" class="hidden space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <div class="mb-6">
+                            <h2 class="text-lg font-bold text-gray-900">提出＆りょうこ先生フィードバックログ</h2>
+                            <p class="text-xs text-gray-500">LINE等でいただいた発音添削のアドバイスや、英作文の改善記録をストックします</p>
+                        </div>
+
+                        <!-- 新規ログ追加フォーム -->
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 mb-6">
+                            <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wider mb-3">新しいフィードバックの記録</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-[10px] text-gray-500 font-bold mb-1">日付</label>
+                                    <input type="date" id="log-date" class="w-full text-xs p-2 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-gray-500 font-bold mb-1">カテゴリ</label>
+                                    <select id="log-category" class="w-full text-xs p-2 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-500">
+                                        <option value="発音・LINE添削">発音・LINE添削（録音フィードバック）</option>
+                                        <option value="作文・スプレッドシート">作文・スプレッドシート添削</option>
+                                        <option value="会員サイト・自習">会員サイト・自習（メモ・気付き）</option>
+                                        <option value="日曜ライブ講義">日曜ライブ講義（講義メモ）</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="block text-[10px] text-gray-500 font-bold mb-1">学習内容 / フィードバック内容</label>
+                                <textarea id="log-content" rows="3" class="w-full text-xs p-2.5 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-500" placeholder="先生からの指摘事項、改善点、覚えておきたい案内文フレーズなどを記録してください。"></textarea>
+                            </div>
+                            <button onclick="addLog()" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-bold text-xs py-2 rounded-lg transition-all">
+                                ログを保存する
+                            </button>
+                        </div>
+
+                        <!-- ログ一覧 -->
+                        <div class="space-y-3" id="log-list"><div class="p-4 bg-white border border-gray-150 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono text-gray-400">2026/06/25</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">発音・LINE添削</span>
+                            </div>
+                            <button onclick="deleteLog(1)" class="text-gray-300 hover:text-red-500 text-xs transition-colors">
+                                削除
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-700 whitespace-pre-wrap leading-relaxed">りょうこ先生：音声データのイントネーション、特に語尾の下がり具合を直していただきました。復唱を繰り返します。</p>
+                    </div>
+                </div><div class="p-4 bg-white border border-gray-150 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono text-gray-400">2026/07/04</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">作文・スプレッドシート</span>
+                            </div>
+                            <button onclick="deleteLog(2)" class="text-gray-300 hover:text-red-500 text-xs transition-colors">
+                                削除
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-700 whitespace-pre-wrap leading-relaxed">最初の英作文の添削。仕事用の英語案内文（ホテルチェックイン用の手順）を、学んだ「動詞」の例文を応用して作成開始。</p>
+                    </div>
+                </div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 右カラム: 補助ツール（タイマー、週次スケジュール） -->
+            <div class="space-y-6">
+                
+                <!-- デスクトップ・スマホ設置方法カード -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+                            💻 デスクトップ・スマホ設置方法
+                        </h2>
+                    </div>
+                    <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                        PCのデスクトップやスマホのホーム画面にこのツールを配置して、毎日の学習開始をスマートに行いましょう。
+                    </p>
+                    <div class="space-y-2">
+                        <!-- コピペ不要の一発ダウンロード機能 -->
+                        <button onclick="downloadSelf()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>ツール (HTML) をダウンロード</span>
+                        </button>
+                        <button onclick="showDesktopGuide()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <span>かんたん設定ガイドを表示</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 学習時間タイマー -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-sm font-bold text-gray-900">学習時間タイマー</h2>
+                        <span class="text-[10px] bg-brand-50 text-brand-600 px-2 py-0.5 rounded font-bold">Today</span>
+                    </div>
+                    
+                    <div class="text-center py-6 bg-brand-50/50 rounded-xl mb-4">
+                        <div id="timer-display" class="text-4xl font-mono font-bold text-brand-900">00:00:00</div>
+                        <div class="text-[10px] text-gray-400 mt-1">累積学習時間 (推奨目標: 毎日2時間)</div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <button onclick="startTimer()" id="btn-timer-start" class="bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs py-2 rounded-lg transition-all">
+                            スタート
+                        </button>
+                        <button onclick="pauseTimer()" id="btn-timer-pause" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs py-2 rounded-lg transition-all" disabled="">
+                            一時停止
+                        </button>
+                        <button onclick="resetTimer()" class="bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs py-2 rounded-lg transition-all">
+                            クリア
+                        </button>
+                    </div>
+
+                    <div class="text-[10px] text-gray-400">
+                        ※ 学習の開始時に「スタート」を押して時間計測。アプリを閉じても今日の累積時間は失われません。
+                    </div>
+                </div>
+
+                <!-- りょうこ先生指導メッセージ -->
+                <div class="bg-gradient-to-br from-brand-900 to-brand-800 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/5 rounded-full"></div>
+                    <h3 class="font-bold text-sm mb-2 text-amber-400">りょうこ先生との約束</h3>
+                    <div class="text-xs text-gray-200 space-y-3 leading-relaxed">
+                        <p>
+                            <strong>1. スピーキング向上への近道:</strong><br>
+                            「作れる文の種類を増やすこと」を強く意識しましょう。最初のうちは、テキストの例文を少し自分の仕事（案内文など）の単語に変えて応用するだけでも強力です。
+                        </p>
+                        <p>
+                            <strong>2. リスニング向上への近道:</strong><br>
+                            「自分で再現（発音）できる音を増やすこと」が本質。そのため、日々の音読録音やLINEでの発音添削が非常に大切です。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 目標コミットメント -->
+                <div class="bg-amber-50 rounded-2xl p-6 border border-amber-200">
+                    <h3 class="text-amber-800 font-bold text-sm mb-2 flex items-center gap-1">
+                        <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path>
+                        </svg>
+                        投資回収シミュレーション
+                    </h3>
+                    <p class="text-xs text-amber-900 leading-relaxed">
+                        「忙しいから明日やる」は、一回につき<strong>約3,178円</strong>の損失。このツールでロードマップに沿ったタスクを管理し、半年で68万円以上の投資価値（＝案内業務のスピード化、博士論文執筆効率化）を確実に手に入れましょう。
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="mt-20 border-t border-gray-200 py-6 text-center text-xs text-gray-400">
+        <div>英語学習進捗可視化システム © 2026. All Rights Reserved.</div>
+        <div class="mt-1">Designed for Premium Lifelong Learning &amp; Business Value.</div>
+    </footer>
+
+    <!-- 通知モーダル (アラート代替) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 shadow-xl transform transition-transform duration-300 scale-95" id="modal-container">
+            <div class="text-center">
+                <div id="modal-icon-wrapper" class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 mb-4">
+                    <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-lg leading-6 font-bold text-gray-900" id="modal-title">通知</h3>
+                <div class="mt-2">
+                    <p class="text-xs text-gray-500 whitespace-pre-wrap" id="modal-text">メッセージが入ります。</p>
+                </div>
+                <div class="mt-5">
+                    <button onclick="closeModal()" class="w-full inline-flex justify-center rounded-xl border border-transparent shadow-sm px-4 py-2 bg-brand-900 text-xs font-bold text-white hover:bg-brand-800 focus:outline-none">
+                        確認
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript アプリケーション・ロジック -->
+    <script>
+        // デフォルトの同期用ユーザーID（ランダム生成またはローカル保存から取得）
+        let currentUserId = localStorage.getItem('eng_sync_userid') || generateRandomId();
+        document.getElementById('sync-user-id').value = currentUserId;
+
+        // クラウド＆ローカルで統一管理するグローバルデータ構造
+        let state = {
+            dailyProgress: 0,
+            tasks: {},
+            history: {}, // 'YYYY-MM-DD': 達成率
+            logs: [],
+            timerSeconds: 0,
+            currentMonth: 7,
+            currentPhase: 1, // 1: 導入期 (〜7/18), 2: 実践期 (7/19〜)
+            grammarProgress: {} // 最優先文法進捗
+        };
+
+        // タイマー制御用
+        let timerInterval = null;
+
+        // 学習期間（2026/6/1 - 2026/12/31）
+        const startDate = new Date('2026-06-01');
+        const endDate = new Date('2026-12-31');
+        const totalDays = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+
+        // 優先文法セグメント（赤い箇所）
+        const grammarItems = [
+            { id: 'g1', name: '全体像 (5文型含む)' },
+            { id: 'g2', name: '動詞' },
+            { id: 'g3', name: '接続詞' },
+            { id: 'g4', name: '品詞 (名詞・形容詞・副詞)' },
+            { id: 'g5', name: '助動詞' },
+            { id: 'g6', name: '時制' },
+            { id: 'g7', name: 'that節' },
+            { id: 'g8', name: '疑問文' }
+        ];
+
+        // 各フェーズのタスク定義
+        const phaseTasks = {
+            1: [
+                { id: 'p1_1', name: '① 大人の英文法（あたまから視聴＆例文声出し！）', weight: 35, desc: '黙って勉強しない！例文を声に出して徹底インプット。', time: '30分' },
+                { id: 'p1_2', name: 'Mr.Evinの文法ドリル（見た動画の該当箇所を解く）', weight: 20, desc: '動画学習した箇所の理解度を確認＆定着ドリル。', time: '30分' },
+                { id: 'p1_3', name: '② ペラペラ君（毎日1時間リスニング）', weight: 30, desc: '毎日欠かさず1時間。速度が遅く感じたら1.25倍速で！', time: '60分' },
+                { id: 'p1_4', name: '提出課題：スプレッドシート作文＆進捗報告', weight: 15, desc: '今日の進捗状況と作成した文法作文を添削シートへ。', time: '10分' }
+            ],
+            2: [
+                { id: 'p2_1', name: '【朝時間】音読練習（毎日欠かさず10分〜20分）', weight: 20, desc: '発音とリズムを定着させる朝一の音読トレーニング。', time: '15分' },
+                { id: 'p2_2', name: '【通勤・隙間】音読音源リスニング ＆ ペラペラ君（聞き流し）', weight: 20, desc: '移動時間や隙間時間はインプットと音読用音源の徹底的な聴き込み。', time: '40分' },
+                { id: 'p2_3', name: '【夜時間】文法復習 ＆ 1時間音読（★最優先）', weight: 30, desc: '最も重要なアウトプット。どんなに忙しくても音読だけは必ずやる。', time: '60分' },
+                { id: 'p2_4', name: '【夜時間】英作文（仕事で使う案内文の作成・例文置換）', weight: 15, desc: 'スプレッドシートに記述、または例文の単語を仕事用に差し替える。', time: '30分' },
+                { id: 'p2_5', name: '提出：LINE録音課題 ＆ 進捗スプレッドシート更新', weight: 15, desc: '録音した音声をLINEで送信。英作文の提出。', time: '10分' }
+            ]
+        };
+
+        // 起動処理
+        window.onload = function() {
+            updateCloudStatusUI();
+            
+            if (isCloudEnabled) {
+                // クラウドからデータを同期ロード
+                syncFromCloud(currentUserId);
+            } else {
+                // デモモード（ローカル保存）からロード
+                loadLocalBackup();
+                determineDefaultPhase();
+                initAppUI();
+            }
+
+            const today = new Date();
+            let daysRemaining = Math.ceil((endDate - today) / (1000 * 60 * 60 * 24));
+            daysRemaining = Math.max(0, Math.min(daysRemaining, totalDays));
+            document.getElementById('days-remaining').innerText = `残り ${daysRemaining}日`;
+        };
+
+        // 本日の日付から初期フェーズ自動選定
+        function determineDefaultPhase() {
+            const today = new Date();
+            const phaseSwitchDate = new Date('2026-07-19');
+            if (today >= phaseSwitchDate) {
+                state.currentPhase = 2;
+            } else {
+                state.currentPhase = 1;
+            }
+            applyPhaseUI();
+        }
+
+        // UI表示の初期設定
+        function initAppUI() {
+            calculateOverallProgress();
+            renderGrammarRoadmap();
+            renderCalendar(state.currentMonth);
+            renderLogs();
+            updateDailyProgress();
+            updateTimerDisplay();
+        }
+
+        // ランダムID生成
+        function generateRandomId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            localStorage.setItem('eng_sync_userid', result);
+            return result;
+        }
+
+        // クラウドインジケータUI
+        function updateCloudStatusUI() {
+            const badge = document.getElementById('cloud-badge');
+            const alertBox = document.getElementById('setup-alert');
+            
+            if (isCloudEnabled) {
+                badge.innerText = "同期中 (Firestore)";
+                badge.className = "text-[10px] px-2 py-0.5 rounded font-bold bg-green-500 text-white";
+                alertBox.classList.add('hidden');
+            } else {
+                badge.innerText = "ローカル保存中";
+                badge.className = "text-[10px] px-2 py-0.5 rounded font-bold bg-red-500 text-white";
+                alertBox.classList.remove('hidden');
+            }
+        }
+
+        // データの統合セーブ関数
+        function saveData() {
+            // ローカル保存は常に並行してバックアップ
+            localStorage.setItem('local_sync_backup_state', JSON.stringify(state));
+            
+            if (isCloudEnabled && cloudDb) {
+                cloudDb.collection("user_data").doc(currentUserId).set(state)
+                    .then(() => {
+                        console.log("Cloud synced successfully");
+                    })
+                    .catch((error) => {
+                        console.error("Cloud sync failed: ", error);
+                    });
+            }
+        }
+
+        // ローカルからのロード
+        function loadLocalBackup() {
+            const saved = localStorage.getItem('local_sync_backup_state');
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                    // 互換性チェック
+                    if (!state.grammarProgress) state.grammarProgress = {};
+                    if (!state.currentPhase) state.currentPhase = 1;
+                    if (!state.currentMonth) state.currentMonth = 7;
+                } catch (e) {
+                    console.error("Local load failed", e);
+                }
+            } else {
+                // 初回起動時のサンプルデータ
+                state.logs = [
+                    {
+                        id: 1,
+                        date: '2026-06-25',
+                        category: '発音・LINE添削',
+                        content: 'りょうこ先生：音声データのイントネーション、特に語尾の下がり具合を直していただきました。復唱を繰り返します。'
+                    },
+                    {
+                        id: 2,
+                        date: '2026-07-04',
+                        category: '作文・スプレッドシート',
+                        content: '最初の英作文の添削。仕事用の英語案内文（ホテルチェックイン用の手順）を、学んだ「動詞」の例文を応用して作成開始。'
+                    }
+                ];
+            }
+        }
+
+        // クラウドからのデータ取得・同期
+        function syncFromCloud(userId) {
+            if (!isCloudEnabled || !cloudDb) return;
+
+            cloudDb.collection("user_data").doc(userId).get().then((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    state = {
+                        dailyProgress: data.dailyProgress || 0,
+                        tasks: data.tasks || {},
+                        history: data.history || {},
+                        logs: data.logs || [],
+                        timerSeconds: data.timerSeconds || 0,
+                        currentMonth: data.currentMonth || 7,
+                        currentPhase: data.currentPhase || 1,
+                        grammarProgress: data.grammarProgress || {}
+                    };
+                } else {
+                    // クラウドにデータがまだなければ初期データを書き込み
+                    loadLocalBackup();
+                    saveData();
+                }
+                applyPhaseUI();
+                initAppUI();
+            }).catch((error) => {
+                console.error("Cloud loading error", error);
+                loadLocalBackup();
+                applyPhaseUI();
+                initAppUI();
+            });
+        }
+
+        // 共有IDの変更
+        function changeSyncUser() {
+            const inputVal = document.getElementById('sync-user-id').value.trim().toUpperCase();
+            if (inputVal) {
+                currentUserId = inputVal;
+                localStorage.setItem('eng_sync_userid', currentUserId);
+                
+                if (isCloudEnabled) {
+                    syncFromCloud(currentUserId);
+                    showModal("同期設定完了", `同期ID「${currentUserId}」とデータベースの接続を完了しました。`);
+                } else {
+                    showModal("ID変更完了", `同期用IDを「${currentUserId}」に設定しました。\n※クラウド機能（Firebase）を設定することで同期が可能になります。`);
+                }
+            }
+        }
+
+        // 今日を表す文字列 (YYYY-MM-DD)
+        function getTodayString() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const date = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${date}`;
+        }
+
+        // タブメニューの切り替え
+        function switchTab(tab) {
+            document.getElementById('content-daily').classList.add('hidden');
+            document.getElementById('content-calendar').classList.add('hidden');
+            document.getElementById('content-feedback').classList.add('hidden');
+            
+            document.getElementById(`content-${tab}`).classList.remove('hidden');
+
+            const tabs = ['daily', 'calendar', 'feedback'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = "flex-1 py-2.5 text-sm font-bold rounded-lg transition-all text-white bg-brand-500 shadow";
+                } else {
+                    btn.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all text-gray-500 hover:bg-gray-50";
+                }
+            });
+
+            if (tab === 'calendar') {
+                renderCalendar(state.currentMonth);
+            }
+        }
+
+        // フェーズ変更
+        function setPhase(phaseNum) {
+            state.currentPhase = phaseNum;
+            saveData();
+            applyPhaseUI();
+            updateDailyProgress();
+        }
+
+        function applyPhaseUI() {
+            const titleEl = document.getElementById('current-phase-title');
+            const p1Btn = document.getElementById('btn-phase-1');
+            const p2Btn = document.getElementById('btn-phase-2');
+
+            if (state.currentPhase === 1) {
+                titleEl.innerHTML = `フェーズ1: 導入期・ベース構築 (6月〜7月18日)`;
+                p1Btn.className = "text-[11px] font-bold px-3 py-1.5 rounded-lg border bg-brand-500 text-white border-brand-600 shadow";
+                p2Btn.className = "text-[11px] font-semibold px-3 py-1.5 rounded-lg border bg-white text-gray-600 border-gray-200 hover:bg-gray-50";
+            } else {
+                titleEl.innerHTML = `フェーズ2: 実践期・日曜講義開始後 (7月19日〜12月31日)`;
+                p2Btn.className = "text-[11px] font-bold px-3 py-1.5 rounded-lg border bg-brand-500 text-white border-brand-600 shadow";
+                p1Btn.className = "text-[11px] font-semibold px-3 py-1.5 rounded-lg border bg-white text-gray-600 border-gray-200 hover:bg-gray-50";
+            }
+
+            renderDailyTasks();
+        }
+
+        // デイリータスク一覧のレンダリング
+        function renderDailyTasks() {
+            const container = document.getElementById('task-list-container');
+            container.innerHTML = '';
+
+            const activeList = phaseTasks[state.currentPhase];
+            activeList.forEach((task, idx) => {
+                const key = `p${state.currentPhase}_${idx}`;
+                const savedState = state.tasks[key] || false;
+                const taskCard = document.createElement('label');
+                taskCard.className = `flex items-center justify-between p-3.5 rounded-xl border border-gray-100 hover:bg-gray-50 cursor-pointer transition-all ${savedState ? 'bg-brand-50/20 border-brand-100 font-medium' : ''}`;
+                
+                taskCard.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" class="task-checkbox h-5 w-5 rounded border-gray-300 text-brand-500 focus:ring-brand-500" 
+                               data-weight="${task.weight}" 
+                               data-name="${task.name}" 
+                               data-id="${key}"
+                               onchange="updateDailyProgress()" 
+                               ${savedState ? 'checked' : ''}>
+                        <div>
+                            <span class="font-bold text-sm text-gray-800">${task.name}</span>
+                            <span class="text-xs text-gray-400 block mt-0.5">${task.desc}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold bg-gray-100 text-gray-600 px-2 py-1 rounded shrink-0">${task.time}</span>
+                `;
+                container.appendChild(taskCard);
+            });
+        }
+
+        // 進捗度と達成率のリアルタイム再計算
+        function updateDailyProgress() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            let totalProgress = 0;
+            let activeTasks = [];
+
+            checkboxes.forEach((cb) => {
+                const weight = parseInt(cb.getAttribute('data-weight'));
+                const name = cb.getAttribute('data-name');
+                const id = cb.getAttribute('data-id');
+                if (cb.checked) {
+                    totalProgress += weight;
+                    activeTasks.push(name);
+                }
+                state.tasks[id] = cb.checked;
+            });
+
+            if (totalProgress > 100) totalProgress = 100;
+
+            state.dailyProgress = totalProgress;
+            document.getElementById('daily-progress-pct').innerText = `${totalProgress}%`;
+
+            const roiBar = document.getElementById('roi-bar');
+            const roiStatus = document.getElementById('roi-status');
+            roiBar.style.width = `${totalProgress}%`;
+
+            if (totalProgress === 100) {
+                roiBar.className = "bg-green-500 h-full transition-all duration-500";
+                roiStatus.className = "font-bold text-green-600";
+                roiStatus.innerText = "本日の投資価値 ¥3,178分 回収完了！";
+            } else if (totalProgress > 0) {
+                roiBar.className = "bg-amber-500 h-full transition-all duration-500";
+                roiStatus.className = "font-bold text-amber-500";
+                const loss = Math.round(3178 * (1 - totalProgress/100));
+                roiStatus.innerText = `一部回収中 (あと ¥${loss}分で完了)`;
+            } else {
+                roiBar.className = "bg-red-500 h-full transition-all duration-500";
+                roiStatus.className = "font-bold text-red-500";
+                roiStatus.innerText = "未回収 (¥3,178分)";
+            }
+
+            generateTransferText(totalProgress, activeTasks);
+            saveData();
+        }
+
+        // スプレッドシート用コピー行の作成
+        function generateTransferText(progress, tasks) {
+            const todayStr = getTodayString().replace(/-/g, '/');
+            const hours = String(Math.floor(state.timerSeconds / 3600)).padStart(2, '0');
+            const minutes = String(Math.floor((state.timerSeconds % 3600) / 60)).padStart(2, '0');
+            const activeTasksStr = tasks.length > 0 ? tasks.join('／') : '学習未着手';
+            
+            const transferText = `${todayStr}\t${progress}%\t${hours}:${minutes}\t${activeTasksStr}`;
+            document.getElementById('transfer-text-display').value = transferText;
+        }
+
+        // コピペ実行
+        function copyTransferText() {
+            const targetInput = document.getElementById('transfer-text-display');
+            targetInput.select();
+            targetInput.setSelectionRange(0, 99999);
+            
+            try {
+                document.execCommand('copy');
+                showModal("コピー完了しました", "本日の学習進捗行をコピーしました！\nGoogleスプレッドシートを開き、今日の行を選択してそのままペースト（貼り付け）してください。");
+            } catch (err) {
+                console.error("Copy failed", err);
+            }
+        }
+
+        // 本日の進捗を歴史履歴に保存
+        function commitDailyProgress() {
+            const todayStr = getTodayString();
+            state.history[todayStr] = state.dailyProgress;
+            saveData();
+            calculateOverallProgress();
+            
+            copyTransferText();
+        }
+
+        function resetDailyTasks() {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            checkboxes.forEach((cb) => {
+                cb.checked = false;
+                const id = cb.getAttribute('data-id');
+                state.tasks[id] = false;
+            });
+            updateDailyProgress();
+        }
+
+        // 優先文法セクションチェックボックス
+        function renderGrammarRoadmap() {
+            const checklistContainer = document.getElementById('grammar-checklist');
+            checklistContainer.innerHTML = '';
+            
+            let checkedCount = 0;
+
+            grammarItems.forEach((item) => {
+                const isChecked = state.grammarProgress[item.id] || false;
+                if (isChecked) checkedCount++;
+
+                const label = document.createElement('label');
+                label.className = `flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer hover:bg-gray-50 transition-all ${isChecked ? 'bg-red-50/20 border-red-100 text-red-900 font-bold' : 'bg-white border-gray-150'}`;
+                label.innerHTML = `
+                    <input type="checkbox" class="grammar-cb h-4 w-4 rounded text-red-600 focus:ring-red-400 border-gray-300"
+                           data-id="${item.id}" onchange="updateGrammarProgress(this)" ${isChecked ? 'checked' : ''}>
+                    <span>${item.name}</span>
+                `;
+                checklistContainer.appendChild(label);
+            });
+
+            const progressPct = Math.round((checkedCount / grammarItems.length) * 100);
+            document.getElementById('grammar-roadmap-pct').innerText = `${progressPct}% 攻略`;
+        }
+
+        function updateGrammarProgress(checkbox) {
+            const id = checkbox.getAttribute('data-id');
+            state.grammarProgress[id] = checkbox.checked;
+            saveData();
+            renderGrammarRoadmap();
+        }
+
+        // 全体のロードマップ進捗計算
+        function calculateOverallProgress() {
+            let totalAchievedPoints = 0;
+            Object.keys(state.history).forEach(date => {
+                if (new Date(date) >= startDate && new Date(date) <= endDate) {
+                    totalAchievedPoints += (state.history[date] / 100);
+                }
+            });
+
+            const overallProgressPct = ((totalAchievedPoints / totalDays) * 100).toFixed(1);
+            document.getElementById('overall-progress-text').innerText = `${overallProgressPct}%`;
+            document.getElementById('overall-progress-bar').style.width = `${overallProgressPct}%`;
+        }
+
+        // カレンダーグリッド描画
+        function renderCalendar(month) {
+            state.currentMonth = month;
+            saveData();
+
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            const monthButtons = document.querySelectorAll('.month-btn');
+            monthButtons.forEach((btn) => {
+                const text = btn.innerText;
+                const btnMonth = parseInt(text.replace('月', ''));
+                if (btnMonth === month) {
+                    btn.className = "month-btn px-3 py-1 text-xs font-bold rounded-lg bg-brand-500 text-white shadow";
+                } else {
+                    btn.className = "month-btn px-3 py-1 text-xs font-semibold rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200";
+                }
+            });
+
+            const year = 2026;
+            const firstDay = new Date(year, month - 1, 1);
+            const startDayOfWeek = firstDay.getDay();
+            const daysInMonth = new Date(year, month, 0).getDate();
+
+            // 最初の曜日の空白を埋める
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = "h-14 bg-gray-50/50 border border-gray-100 rounded-lg";
+                grid.appendChild(emptyCell);
+            }
+
+            // 各日付セルを描画
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayDiv = document.createElement('div');
+                const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const progress = state.history[dateStr] || 0;
+                
+                const currentDayObj = new Date(year, month - 1, day);
+                const isSunday = currentDayObj.getDay() === 0;
+                const isLiveDay = isSunday && currentDayObj >= new Date('2026-07-19');
+
+                let bgClass = "bg-white border-gray-200 text-gray-800";
+                if (progress === 100) {
+                    bgClass = "bg-brand-500 border-brand-600 text-white";
+                } else if (progress > 0) {
+                    bgClass = "bg-amber-200 border-amber-300 text-amber-900";
+                }
+
+                let liveIndicator = "";
+                let liveBorderClass = "";
+                if (isLiveDay) {
+                    liveBorderClass = "ring-2 ring-amber-400";
+                    liveIndicator = `<span class="absolute right-1 bottom-1 w-2.5 h-2.5 bg-brand-900 border border-white rounded-full"></span>`;
+                }
+
+                dayDiv.className = `h-14 relative flex flex-col justify-between p-1.5 border rounded-lg transition-all hover:shadow-sm cursor-pointer ${bgClass} ${liveBorderClass}`;
+                dayDiv.onclick = () => showDayDetail(dateStr, progress, isLiveDay);
+
+                dayDiv.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold">${day}</span>
+                        ${progress > 0 ? `<span class="text-[9px] font-black">${progress}%</span>` : ''}
+                    </div>
+                    ${liveIndicator}
+                `;
+
+                grid.appendChild(dayDiv);
+            }
+        }
+
+        function showDayDetail(dateStr, progress, isLiveDay) {
+            const formattedDate = dateStr.replace(/-/g, '/');
+            let text = `達成度: ${progress}%\n\n`;
+            if (isLiveDay) {
+                text += `日曜日は20:00〜22:00にりょうこ先生とのライブレッスン日です。終了後は音読練習とスプレッドシート、録音添削をセットで実行しましょう！`;
+            } else {
+                text += `日常学習日です。決めたフェーズのタスク（英文法・ドリル・ペラペラ君または音読練習）を分散して実施しましょう。`;
+            }
+            showModal(`${formattedDate}のスケジュール詳細`, text);
+        }
+
+        // フィードバックログの管理
+        function addLog() {
+            const dateVal = document.getElementById('log-date').value;
+            const catVal = document.getElementById('log-category').value;
+            const contentVal = document.getElementById('log-content').value;
+
+            if (!dateVal || !contentVal) {
+                showModal("入力エラー", "日付と内容は必ずご記入ください。");
+                return;
+            }
+
+            const newLog = {
+                id: Date.now(),
+                date: dateVal,
+                category: catVal,
+                content: contentVal
+            };
+
+            state.logs.unshift(newLog);
+            saveData();
+            renderLogs();
+
+            document.getElementById('log-content').value = '';
+            showModal("記録完了しました", "提出・フィードバックログを保存しました！");
+        }
+
+        function deleteLog(id) {
+            state.logs = state.logs.filter(log => log.id !== id);
+            saveData();
+            renderLogs();
+        }
+
+        function renderLogs() {
+            const logList = document.getElementById('log-list');
+            logList.innerHTML = '';
+
+            if (state.logs.length === 0) {
+                logList.innerHTML = `
+                    <div class="text-center py-8 text-xs text-gray-400">
+                        記録された履歴はまだありません。上の入力欄から記録できます。
+                    </div>
+                `;
+                return;
+            }
+
+            state.logs.forEach(log => {
+                let badgeClass = "bg-gray-100 text-gray-700";
+                if (log.category === '発音・LINE添削') badgeClass = "bg-amber-100 text-amber-800";
+                else if (log.category === '作文・スプレッドシート') badgeClass = "bg-blue-100 text-blue-800";
+                else if (log.category === '会員サイト・自習') badgeClass = "bg-emerald-100 text-emerald-800";
+                else if (log.category === '日曜ライブ講義') badgeClass = "bg-indigo-100 text-indigo-800";
+
+                const item = document.createElement('div');
+                item.className = "p-4 bg-white border border-gray-150 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col justify-between";
+                item.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono text-gray-400">${log.date.replace(/-/g, '/')}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded ${badgeClass}">${log.category}</span>
+                            </div>
+                            <button onclick="deleteLog(${log.id})" class="text-gray-300 hover:text-red-500 text-xs transition-colors">
+                                削除
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-700 whitespace-pre-wrap leading-relaxed">${log.content}</p>
+                    </div>
+                `;
+                logList.appendChild(item);
+            });
+        }
+
+        // 学習タイマー処理
+        function updateTimerDisplay() {
+            const hours = String(Math.floor(state.timerSeconds / 3600)).padStart(2, '0');
+            const minutes = String(Math.floor((state.timerSeconds % 3600) / 60)).padStart(2, '0');
+            const seconds = String(state.timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // タイマースタート
+        function startTimer() {
+            if (timerInterval) return;
+            document.getElementById('btn-timer-start').disabled = true;
+            document.getElementById('btn-timer-pause').disabled = false;
+            
+            timerInterval = setInterval(() => {
+                state.timerSeconds++;
+                updateTimerDisplay();
+                if (state.timerSeconds % 10 === 0) {
+                    saveData();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!timerInterval) return;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('btn-timer-start').disabled = false;
+            document.getElementById('btn-timer-pause').disabled = true;
+            saveData();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            state.timerSeconds = 0;
+            updateTimerDisplay();
+            saveData();
+        }
+
+        // LINEの安全な自動起動
+        function openLineDirectly() {
+            const directScheme = "line://ti/p/@IK3mm7Q"; 
+            const fallbackWebUrl = "https://lin.ee/IK3mm7Q";
+
+            const startedAt = Date.now();
+            window.location.href = directScheme;
+
+            setTimeout(() => {
+                if (Date.now() - startedAt < 1500) {
+                    window.open(fallbackWebUrl, '_blank');
+                }
+            }, 1000);
+        }
+
+        // HTMLファイル自体の簡単ダウンロード
+        function downloadSelf() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'english_scheduler.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            showModal("ダウンロード成功！", "PCに『english_scheduler.html』が保存されました！\n\nダウンロードフォルダから、デスクトップへドラッグ＆ドロップして配置してください。");
+        }
+
+        // かんたん設定ガイド
+        function showDesktopGuide() {
+            const guideHTML = `
+                <div class="text-left space-y-4 text-xs text-gray-600 leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+                    <p class="font-semibold text-brand-900 text-[13px]">PCのデスクトップに設置すると、起動が格段にスムーズになります。</p>
+                    
+                    <div class="border-t pt-3">
+                        <h4 class="font-bold text-gray-800 flex items-center gap-1.5 mb-1">
+                            <span class="bg-brand-900 text-white px-1.5 py-0.5 rounded text-[9px] font-bold">推奨A</span> 
+                            一発ダウンロード（コピペ不要）
+                        </h4>
+                        <p class="text-gray-500">
+                            カードに新設された「<strong>ツール(HTML)をダウンロード</strong>」ボタンを押すだけで、完成されたHTMLファイルが直接PCに保存されます。それをデスクトップに置けば完了です！
+                        </p>
+                    </div>
+
+                    <div class="border-t pt-3">
+                        <h4 class="font-bold text-gray-800 flex items-center gap-1.5 mb-1">
+                            <span class="bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded text-[9px] font-bold">方法B</span> 
+                            ブラウザのショートカット機能を使う
+                        </h4>
+                        <p class="font-semibold text-gray-700 mt-1">【Windows (Chrome/Edge) の場合】</p>
+                        <ol class="list-decimal pl-4 space-y-1 text-gray-500">
+                            <li>Web公開したURLをブラウザで開きます。</li>
+                            <li>画面右上の「メニュー(3点リーダー)」から「保存して共有」または「その他のツール」を開き、「<strong>ショートカットを作成</strong>」を選択します。</li>
+                            <li>「ウィンドウとして開く」にチェックを入れて作成すると、デスクトップに本アプリ専用のアイコンが追加されます。</li>
+                        </ol>
+                        <p class="font-semibold text-gray-700 mt-2">【Mac (Safari) の場合】</p>
+                        <ol class="list-decimal pl-4 space-y-1 text-gray-500">
+                            <li>SafariでWeb公開したURLを開きます。</li>
+                            <li>アドレスバーのURL（または左側の鍵アイコン）をマウスで掴み、そのまま<strong>デスクトップにドラッグ＆ドロップ</strong>します。</li>
+                        </ol>
+                    </div>
+
+                    <div class="border-t pt-3">
+                        <h4 class="font-bold text-gray-800">📱 スマホ（iPod/iPhone）の場合</h4>
+                        <p class="mt-1 text-gray-500">
+                            SafariでWeb公開したURLを開き、中央下部の「共有ボタン」→「<strong>ホーム画面に追加</strong>」をタップすると、アプリと同様の全画面表示でホーム画面から起動できるようになります。
+                        </p>
+                    </div>
+                </div>
+            `;
+            showModal("デスクトップ・スマホへの登録方法", guideHTML);
+        }
+
+        // モーダル処理 (alert代わり)
+        function showModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerHTML = text;
+            
+            const modal = document.getElementById('custom-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                container.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const container = document.getElementById('modal-container');
+            
+            modal.classList.add('opacity-0');
+            container.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+    </script>
+
+</body></html>
